@@ -10,7 +10,7 @@ enum DDLOp {
 
 @namespace("unibasql.queryprocessor.ddl")
 record DDLNode {
-  string kind;
+  string kind; // todo: change to union {enum, str} kind where enum => knownNodeKind
   unibasql.queryprocessor.algebra.ResolvedTable? table = null;
   DDLOp? op = null;
   string? idx_name = null;

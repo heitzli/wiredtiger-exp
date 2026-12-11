@@ -2,7 +2,7 @@ schema unibasql.queryprocessor.algebra.AlgebraNode;
 
 @namespace("unibasql.queryprocessor.algebra")
 record AlgebraNode {
-  string kind;
+  string kind; // todo: change to union {enum, str} kind where enum => knownNodeKind = {JOIN, SELECTION} etc
   ResolvedTable? table = null;
   union{null, array<array<ResolvedValue>>} values = null;
   union{null, array<ResolvedColumn>} columns = null;
@@ -104,7 +104,7 @@ record LiteralExpr {
 @namespace("unibasql.queryprocessor.algebra")
 record BinOp {
   string kind = "BinOp";
-  string op;
+  string op; // todo: change to union {enum, str} kind where enum => knownOp
   Expr left;
   Expr right;
   union {null, map<string>} custom = null;
@@ -113,7 +113,9 @@ record BinOp {
 @namespace("unibasql.queryprocessor.algebra")
 record UnOp {
   string kind = "UnOp";
-  string op;
+  string op; // todo: change to union {enum, str} kind where enum => knownOp
   Expr expr;
   union {null, map<string>} custom = null;
 }
+
+// TODO add generic Function / Algebraexpresseion ala david to support aggregation etc

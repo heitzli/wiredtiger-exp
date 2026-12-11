@@ -12,7 +12,7 @@ enum TxResult {
 
 @namespace("unibasql.queryprocessor.tcl")
 record TCLNode {
-  string kind;
+  string kind; // todo: change to union {enum, str} kind where enum => knownNodeKind
   string? tx_id = null;
   TxResult? tx_result = null;
   TCLNode? tx_start = null;

@@ -9,7 +9,7 @@ protocol Queryprocessor{
   }
 
   record EvaluateQueryResponse {
-    map<string> value;
+    map<string> value; // TODO: change this to: array<array<union{null, double, long, string}>> rows;
     union {null, map<string>} custom = null;
 
     union {null, string} stream_id = null;

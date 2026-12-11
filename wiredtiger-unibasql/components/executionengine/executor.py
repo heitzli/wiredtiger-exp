@@ -23,6 +23,8 @@ from ..storagemanager import row_codec
 if TYPE_CHECKING:
     from ..component import Component
 
+# NOTE: Volcano Style executor: Volcano-An Extensible and Parallel Query Evaluation System
+
 
 class ExecContext:
     """Shared per-plan column metadata (names/dtypes), filled by the leaf scan's header parse."""
@@ -42,6 +44,7 @@ class ExecNode(ABC):
 
 class TableScanExecNode(ExecNode):
     """Leaf node: opens a scan on the storagemanager and iterates its remote stream."""
+
     def __init__(self, engine: Component, scan: TableScan, custom: dict[str, str] | None, ctx: ExecContext) -> None:
         self.engine = engine
         self.table = scan.table.name
