@@ -1,0 +1,21 @@
+@namespace("unibasql.queryprocessor")
+protocol Queryprocessor{
+
+  import idl "errors.avdl";
+
+  record EvaluateQueryRequest {
+    string query;
+    union {null, map<string>} custom = null;
+  }
+
+  record EvaluateQueryResponse {
+    map<string> value; // TODO: change this to: array<array<union{null, double, long, string}>> rows;
+    union {null, map<string>} custom = null;
+
+    union {null, string} stream_id = null;
+  }
+
+  import idl "streaming.avdl";
+
+  EvaluateQueryResponse evaluate(EvaluateQueryRequest request) throws unibasql.errors.QueryProcessorError, unibasql.errors.UnibaSQLSyntaxError, unibasql.errors.WiredTigerError;
+}

@@ -1,0 +1,16 @@
+WT_HOME
+.venv
+.mypy**
+**__pycache__
+**.ruff_cache
+**.antlr
+**/generated/**
+!**/generated/.gitkeep
+**dump.json
+**.avsc
+**.avpr
+WT_UNIBASQL_HOME
+**.pytest_cache
+
+**logs/
+*.md

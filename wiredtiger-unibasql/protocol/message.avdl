@@ -1,0 +1,11 @@
+namespace message;
+
+schema Message;
+
+record Message {
+  string source;
+  string destination;
+  int correlationID;
+  int sequenceID;
+  bytes payload;
+}
